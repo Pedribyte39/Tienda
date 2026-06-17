@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MorroShoes - Detalles del Producto.">
+    <title>Detalles del Producto | MorroShoes</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar scrolled">
+        <div class="logo">
+            <a href="index.html">Morro<span>Shoes</span></a>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="index.html#shop">Tienda</a>
+            <a href="index.html#brands">Marcas</a>
+        </nav>
+        <div class="nav-actions">
+            <span id="userGreeting" class="user-greeting" style="display: none;"></span>
+            <a href="index.html" class="btn primary-btn"><i class="fas fa-arrow-left"></i> Volver a la Tienda</a>
+        </div>
+    </header>
+
+    <!-- Product Detail Section -->
+    <section class="product-details-section">
+        <div class="container">
+            <div class="detail-grid" id="productDetailContainer">
+                <!-- Loading State (will be replaced by JS) -->
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i> Cargando detalles del producto...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Morro<span>Shoes</span></h2>
+                <p>Tu estilo. Tus reglas. Tu tienda de confianza en San Juan de los Morros.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Enlaces</h3>
+                <a href="index.html">Inicio</a>
+                <a href="index.html#shop">Tienda</a>
+                <a href="#">Términos</a>
+                <a href="#">Privacidad</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Bolívar, San Juan de los Morros, Guárico, Venezuela</p>
+                <p><i class="fas fa-envelope"></i> ventas@morroshoes.com</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MorroShoes. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="mock-api.js"></script>
+    <script src="details.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MorroShoes - La mejor tienda de zapatos deportivos en San Juan de los Morros, Venezuela.">
+    <title>MorroShoes | Zapatos Deportivos San Juan de los Morros</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="#">Morro<span>Shoes</span></a>
+        </div>
+        <nav class="nav-links">
+            <a href="#hero">Inicio</a>
+            <a href="#brands">Marcas</a>
+            <a href="#shop">Tienda</a>
+            <a href="#reviews">Reseñas</a>
+        </nav>
+        <div class="nav-actions">
+            <span id="userGreeting" class="user-greeting" style="display: none;"></span>
+            <button id="cartBtn" class="icon-btn"><i class="fas fa-shopping-cart"></i> <span id="cartCount" class="badge">0</span></button>
+            <button id="loginBtn" class="btn primary-btn">Entrar</button>
+            <button id="logoutBtn" class="btn secondary-btn" style="display: none;"><i class="fas fa-sign-out-alt"></i> Salir</button>
+        </div>
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">Pisa Fuerte en<br><span>San Juan de los Morros</span></h1>
+            <p class="fade-in delay-1">Descubre la colección más exclusiva de zapatos deportivos de Venezuela. Estilo, rendimiento y comodidad para cada paso de tu camino.</p>
+            <a href="#shop" class="btn large-btn fade-in delay-2">Explorar Colección</a>
+        </div>
+        <div class="hero-image-container fade-in delay-2">
+           <img src="images/shoe_1.png" alt="Zapato Deportivo Premium" class="floating-shoe">
+        </div>
+    </section>
+
+    <!-- Brands (Allies) -->
+    <section id="brands" class="brands">
+        <h2 class="section-title">Nuestras Marcas Aliadas</h2>
+        <div class="brands-marquee">
+            <div class="marquee-content">
+                <span class="brand-item">Adidas</span>
+                <span class="brand-item">Nike</span>
+                <span class="brand-item">RS21</span>
+                <span class="brand-item">Balenciaga</span>
+                <span class="brand-item">Puma</span>
+                <span class="brand-item">Off-White</span>
+                <!-- Duplicate for infinite scroll effect -->
+                <span class="brand-item">Adidas</span>
+                <span class="brand-item">Nike</span>
+                <span class="brand-item">RS21</span>
+                <span class="brand-item">Balenciaga</span>
+                <span class="brand-item">Puma</span>
+                <span class="brand-item">Off-White</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newest Products Section -->
+    <section id="new-arrivals" class="new-arrivals">
+        <div class="container">
+            <h2 class="section-title">Los Productos Más Nuevos</h2>
+            <div class="product-grid" id="newProductsGrid">
+                <!-- Injected dynamically via JS -->
+                <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Cargando novedades...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Catalog -->
+    <section id="shop" class="shop">
+        <div class="container">
+            <h2 class="section-title">Colección Completa</h2>
+            
+            <!-- Search & Filters Container -->
+            <div class="shop-controls glass-effect">
+                <div class="search-bar-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="productSearch" placeholder="Buscar zapatos por nombre, descripción, marca...">
+                </div>
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="filterBrand">Marca</label>
+                        <select id="filterBrand">
+                            <option value="all">Todas las marcas</option>
+                            <option value="Adidas">Adidas</option>
+                            <option value="Nike">Nike</option>
+                            <option value="Puma">Puma</option>
+                            <option value="RS21">RS21</option>
+                            <option value="Balenciaga">Balenciaga</option>
+                            <option value="Off-White">Off-White</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterGender">Género</label>
+                        <select id="filterGender">
+                            <option value="all">Todos</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Unisex">Unisex</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterCategory">Tipo de Calzado</label>
+                        <select id="filterCategory">
+                            <option value="all">Todos los tipos</option>
+                            <option value="zapatillas deportivas">Zapatillas Deportivas</option>
+                            <option value="tenis">Tenis</option>
+                            <option value="tacones">Tacones</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Catalog Grid -->
+            <div class="product-grid" id="mainProductsGrid">
+                <!-- Injected dynamically via JS -->
+                <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Cargando tienda...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviewed History Section (Visible only when logged in) -->
+    <section id="view-history" class="view-history" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Historial de Calzados Revisados</h2>
+            <div class="product-grid" id="historyProductsGrid">
+                <!-- Injected dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <h2 class="section-title">Lo que dicen en el Morro</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"La mejor tienda de San Juan. Compré unos RS21 para correr y me llegaron rapidísimo. La atención es de primera."</p>
+                <div class="review-author">
+                    <div class="author-avatar">JG</div>
+                    <div class="author-info">
+                        <h4>José Gómez</h4>
+                        <span>Cliente Verificado</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">"Increíble variedad. Encontré las Off-White que tanto buscaba a un precio razonable. ¡Súper recomendados!"</p>
+                <div class="review-author">
+                    <div class="author-avatar">MR</div>
+                    <div class="author-info">
+                        <h4>María Rodríguez</h4>
+                        <span>Cliente Verificado</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"La página es súper rápida y fácil de usar. Mi pedido llegó a la Av. Bolívar en menos de una hora."</p>
+                <div class="review-author">
+                    <div class="author-avatar">CP</div>
+                    <div class="author-info">
+                        <h4>Carlos Pérez</h4>
+                        <span>Cliente Verificado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Morro<span>Shoes</span></h2>
+                <p>Tu estilo. Tus reglas. Tu tienda de confianza en San Juan de los Morros.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Enlaces</h3>
+                <a href="#hero">Inicio</a>
+                <a href="#shop">Tienda</a>
+                <a href="#">Términos</a>
+                <a href="#">Privacidad</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Bolívar, San Juan de los Morros, Guárico, Venezuela</p>
+                <p><i class="fas fa-envelope"></i> ventas@morroshoes.com</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MorroShoes. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal Sidebar -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h2>Tu Carrito</h2>
+                <button class="close-btn" id="closeCart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                <div class="empty-cart-msg">Tu carrito está vacío</div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotalValue">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="btn primary-btn w-100 checkout-btn">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login/Register) -->
+    <div class="modal-overlay" id="authModalOverlay">
+        <div class="modal-content glass-effect">
+            <button class="close-modal-btn" id="closeAuth"><i class="fas fa-times"></i></button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-target="loginForm">Iniciar Sesión</button>
+                <button class="auth-tab" data-target="registerForm">Registro</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div id="loginError" class="auth-error-msg" style="display: none;"></div>
+                <div class="form-group">
+                    <label for="loginEmail">Correo Electrónico / Usuario</label>
+                    <input type="text" id="loginEmail" placeholder="tu@correo.com o usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn primary-btn w-100">Entrar</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <div id="registerError" class="auth-error-msg" style="display: none;"></div>
+                <div class="form-group">
+                    <label for="regName">Nombre de Usuario</label>
+                    <input type="text" id="regName" placeholder="Nombre de usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Correo Electrónico</label>
+                    <input type="email" id="regEmail" placeholder="tu@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn primary-btn w-100">Crear Cuenta</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="mock-api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
